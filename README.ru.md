@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="screenshots/logo.png" alt="Voxum">
+<img src="screenshots/logo.png" width="100%" alt="Voxum">
 
 **Android-телефон как голосовой пульт для Android TV, ИК-техники и умного дома Tuya.**
 
 [English](README.md) | [Русский](README.ru.md) · [Website](https://brandmauer.github.io/voxum/) · [Download](https://github.com/brandmauer/voxum/releases/latest)
 
-<table><tr><td><img src="screenshots/sc.main.jpg" width="200"><br><sub>Главная</sub></td><td><img src="screenshots/sc.pult.jpg" width="200"><br><sub>Пульт</sub></td><td><img src="screenshots/sc.voice.jpg" width="200"><br><sub>Голос</sub></td><td><img src="screenshots/sc.devices.jpg" width="200"><br><sub>Устройства</sub></td></tr></table>
+<img src="screenshots/readme.main.png" width="25%" alt="Главная"><img src="screenshots/readme.pult.png" width="25%" alt="Пульт"><img src="screenshots/readme.voice.png" width="25%" alt="Голос"><img src="screenshots/readme.devices.png" width="25%" alt="Устройства">
 
 </div>
 

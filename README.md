@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="screenshots/logo.png" alt="Voxum">
+<img src="screenshots/logo.png" width="100%" alt="Voxum">
 
 **Turn an Android phone into a hands-free voice remote for Android TV, IR gear and Tuya smart home.**
 
 [English](README.md) | [Русский](README.ru.md) · [Website](https://brandmauer.github.io/voxum/) · [Download](https://github.com/brandmauer/voxum/releases/latest)
 
-<table><tr><td><img src="screenshots/sc.main.jpg" width="200"><br><sub>Home</sub></td><td><img src="screenshots/sc.pult.jpg" width="200"><br><sub>Remote</sub></td><td><img src="screenshots/sc.voice.jpg" width="200"><br><sub>Voice</sub></td><td><img src="screenshots/sc.devices.jpg" width="200"><br><sub>Devices</sub></td></tr></table>
+<img src="screenshots/readme.main.png" width="25%" alt="Home"><img src="screenshots/readme.pult.png" width="25%" alt="Remote"><img src="screenshots/readme.voice.png" width="25%" alt="Voice"><img src="screenshots/readme.devices.png" width="25%" alt="Devices">
 
 </div>
 
