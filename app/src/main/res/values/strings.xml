@@ -1,0 +1,4 @@
+<resources>
+    <string name="usb_label">Voxum: передача файлов по USB</string>
+    <string name="usb_description">При подключении USB к компьютеру открывает выбор режима и нажимает «Передача файлов». Читает только окна настроек.</string>
+</resources>

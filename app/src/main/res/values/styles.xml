@@ -1,0 +1,70 @@
+<resources>
+    <style name="AppLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#0B57D0</item>
+        <item name="android:colorPrimary">#0B57D0</item>
+        <item name="android:colorBackground">#F8F9FD</item>
+        <item name="android:colorBackgroundFloating">#FFFFFF</item>
+        <item name="android:textColorPrimary">#07080A</item>
+        <item name="android:textColorSecondary">#3F4450</item>
+        <item name="android:scrollbarThumbVertical">@drawable/scroll_thumb</item>
+        <item name="android:scrollbarSize">3dp</item>
+    </style>
+    <style name="AppDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">#A8C7FA</item>
+        <item name="android:colorPrimary">#A8C7FA</item>
+        <item name="android:colorBackground">#111318</item>
+        <item name="android:colorBackgroundFloating">#1B1D23</item>
+        <item name="android:textColorPrimary">#E3E2E8</item>
+        <item name="android:textColorSecondary">#A9ADB9</item>
+        <item name="android:scrollbarThumbVertical">@drawable/scroll_thumb</item>
+        <item name="android:scrollbarSize">3dp</item>
+    </style>
+    <style name="Accent0Dark">
+        <item name="android:colorAccent">#A8C7FA</item>
+        <item name="android:colorPrimary">#A8C7FA</item>
+    </style>
+    <style name="Accent1Dark">
+        <item name="android:colorAccent">#6DD58C</item>
+        <item name="android:colorPrimary">#6DD58C</item>
+    </style>
+    <style name="Accent2Dark">
+        <item name="android:colorAccent">#D0BCFF</item>
+        <item name="android:colorPrimary">#D0BCFF</item>
+    </style>
+    <style name="Accent3Dark">
+        <item name="android:colorAccent">#F2B8B5</item>
+        <item name="android:colorPrimary">#F2B8B5</item>
+    </style>
+    <style name="Accent4Dark">
+        <item name="android:colorAccent">#FFB688</item>
+        <item name="android:colorPrimary">#FFB688</item>
+    </style>
+    <style name="Accent5Dark">
+        <item name="android:colorAccent">#80D5D4</item>
+        <item name="android:colorPrimary">#80D5D4</item>
+    </style>
+    <style name="Accent0">
+        <item name="android:colorAccent">#0B57D0</item>
+        <item name="android:colorPrimary">#0B57D0</item>
+    </style>
+    <style name="Accent1">
+        <item name="android:colorAccent">#146C2E</item>
+        <item name="android:colorPrimary">#146C2E</item>
+    </style>
+    <style name="Accent2">
+        <item name="android:colorAccent">#6750A4</item>
+        <item name="android:colorPrimary">#6750A4</item>
+    </style>
+    <style name="Accent3">
+        <item name="android:colorAccent">#B3261E</item>
+        <item name="android:colorPrimary">#B3261E</item>
+    </style>
+    <style name="Accent4">
+        <item name="android:colorAccent">#9A4600</item>
+        <item name="android:colorPrimary">#9A4600</item>
+    </style>
+    <style name="Accent5">
+        <item name="android:colorAccent">#006A6A</item>
+        <item name="android:colorPrimary">#006A6A</item>
+    </style>
+</resources>
