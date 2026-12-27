@@ -271,10 +271,13 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 .pbn.v1,.pbn.v2{right:auto;left:-3px;border-radius:2px 0 0 2px;background:linear-gradient(270deg,#15171c,#383c47 55%,#4a4f5d)}
 /* мобильный ландшафт: по 2 блока в строке */
 @media(max-width:1000px) and (orientation:landscape){.ways,.cg{grid-template-columns:1fr 1fr}}
-/* мобильный портрет: градиентный фон за телефоном */
+/* мобильный портрет: градиент за телефоном картинкой (непрозрачен до верхней трети телефона) */
+.pfade{display:none}
 @media(max-width:860px) and (orientation:portrait){
-.pin{height:calc(609px*var(--ps) + 36px);background:linear-gradient(to bottom,rgba(11,12,16,1) 0,rgba(11,12,16,1) 46%,rgba(11,12,16,.88) 58%,rgba(11,12,16,.62) 72%,rgba(11,12,16,.3) 86%,rgba(11,12,16,0) 100%)}
+.pin{height:calc(609px*var(--ps) + 18px);background:transparent}
 .pin:after{display:none}
+.pfade{display:block;position:absolute;left:-5vw;top:0;width:calc(100% + 10vw);height:calc(100% + 32px);z-index:0;pointer-events:none}
+.pin .phone{z-index:1}
 }
 </style>
 </head><body>
@@ -297,7 +300,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 <div class="man" id="man"><p>Пульт вечно где-то под диваном. <b style="font-weight:inherit">Голос всегда при вас</b>: скажите слово активации и команду, остальное сделает телефон.</p></div>
 
 <div class="story" id="story">
-<div class="pin"><div class="phone" id="sp"></div></div>
+<div class="pin"><img class="pfade" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAIACAYAAACl/81BAAAAhklEQVR42u2YOw6AMAxDA2KDgfsflrIiFiSkJnb7Oj41zmdKvOzH2eLx1ng9AAAAAAAAAABgPrBFRPNMa6zxHdJFtEsdQ/9QER06RFYjR7Qoi0rayUsHyICL9mmOXmiOmboCFgGTARlv0rKiPteazxUtayKoeEo+VlZRSI7lmuPjFrnFP8AN3nr/GfILdZoAAAAASUVORK5CYII=" alt="" aria-hidden="true"><div class="phone" id="sp"></div></div>
 <div>
 <div class="step on" data-s="a"><h2>Скажите и готово</h2><p>Назовите слово активации и команду обычными словами. Voxum поймёт «открой», «найди», «тише на пять» или название сценария. Для каждого приложения и устройства можно задать удобные вам имена. Отклик слышен по звуковому сигналу или голосу, так что смотреть на телефон не обязательно.</p><ul><li><b>Слова активации</b> настраиваются.</li><li><b>Синонимы</b> для приложений, плейлистов и устройств.</li><li><b>Непонятые фразы</b> назначаются команде в одно касание.</li></ul></div>
 <div class="step" data-s="b"><h2>Пульт под рукой</h2><p>Экранный пульт повторяет всё нужное: питание, стрелки, OK, «назад», «домой», меню, громкость и перемотку. Отсюда же открываются список каналов и сценарии Tuya. Устройство выбирается в верхней строке. Пригодится ночью, в шумной комнате или когда физический пульт снова куда-то пропал.</p><ul><li><b>Навигация,</b> громкость и перемотка.</li><li><b>Питание</b> и переключение каналов.</li><li><b>Сценарии Tuya</b> одной кнопкой.</li></ul></div>
