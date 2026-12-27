@@ -134,7 +134,6 @@ footer{padding:30px 5vw 40px;color:#6b7286;font-size:13px;text-align:center;bord
 .cc{text-decoration:none;gap:8px;transition:border-color .3s,transform .3s}.cc:hover{border-color:var(--gold);transform:translateY(-3px)}
 .cc svg{width:28px;fill:none;stroke:var(--gold2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cc span{color:var(--dim);font-size:14px}.cc b{font-size:17px;word-break:break-all}
 footer a{color:var(--dim)}
-#viewcount{font-weight:600;color:var(--ink)}
 .x2{margin-left:.3em}html{scroll-padding-top:76px}
 @media(max-width:860px){.ways,.cg{grid-template-columns:1fr}.hb{justify-content:center}.pin .hs{width:40px;height:40px;margin:-20px 0 0 -20px}.gs{gap:20px}.sup,.ct{padding:4vh 5vw 2vh}}
 @media(max-width:860px){.hero{overflow-x:clip}.cta{overflow-x:clip}}
@@ -368,7 +367,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 <a class="cc" href="https://github.com/brandmauer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>GitHub</span><b>github.com/brandmauer</b></a>
 <a class="cc" href="https://t.me/brandmaubot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg><span>Telegram-бот поддержки</span><b>t.me/brandmaubot</b></a></div></section>
 
-<footer>Voxum · голосовой пульт для Android · <a href="https://github.com/brandmauer/voxum" target="_blank" rel="noopener">GitHub</a> <span id="views"> · Просмотров: <span id="viewcount">—</span></span></footer>
+<footer>Voxum · голосовой пульт для Android · <a href="https://github.com/brandmauer/voxum" target="_blank" rel="noopener">GitHub</a>  · Просмотров: <span id="viewcount">0</span> · Скачиваний: <span id="dlcount">0</span></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -468,19 +467,33 @@ if(g.length){const h=g[Math.random()*g.length|0],hs=[...h.querySelectorAll('.hs'
 },1000)}
 </script>
 
-<script data-goatcounter="https://brandmauer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-/* Счётчик просмотров: GoatCounter (без cookie). Нужно включить «Allow adding visitor counts on your website» в настройках сайта brandmauer.goatcounter.com */
+/* Счётчик скачиваний APK: берём download_count из релизов GitHub (воркер не нужен) */
 (()=>{
-const CODE='brandmauer';
-const box=document.getElementById('views'),out=document.getElementById('viewcount');
-if(!box||!out)return;
-const path=/\.github\.io$/.test(location.hostname)?location.pathname.replace(/index\.html$/,'').replace(/(.)\/$/,'$1')||'/':'/voxum';
-const url='https://'+CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json';
-const load=()=>fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.count!=null){out.textContent=d.count;try{localStorage.setItem('vc',d.count)}catch(e){}}}).catch(()=>{});
-try{const c=localStorage.getItem('vc');if(c)out.textContent=c}catch(e){}
-/* число читаем чуть позже: к этому моменту count.js уже учёл текущий просмотр */
-setTimeout(load,2000);
+const START=0;     /* число, с которого начинаем */
+const BASELINE=0;   /* сколько скачиваний GitHub уже насчитал на момент запуска счётчика */
+const API='https://api.github.com/repos/brandmauer/voxum/releases?per_page=100';
+const out=document.getElementById('dlcount');
+if(!out)return;
+const show=n=>{out.textContent=(START+Math.max(0,n-BASELINE)).toLocaleString('ru-RU')};
+const total=rels=>rels.reduce((t,r)=>t+(r.assets||[]).filter(a=>a.name==='com.brandmauer.voxum.apk').reduce((x,a)=>x+a.download_count,0),0);
+try{const c=JSON.parse(localStorage.getItem('dlc')||'null');
+  if(c&&Date.now()-c.t<6e5){show(c.n);return}}catch(e){}
+fetch(API).then(r=>r.json()).then(d=>{
+  const n=total(d);show(n);
+  try{localStorage.setItem('dlc',JSON.stringify({t:Date.now(),n}))}catch(e){}
+}).catch(()=>{});
+})();
+</script>
+
+<script>
+/* Счётчик просмотров: Abacus (без регистрации) */
+(()=>{
+const out=document.getElementById('viewcount');
+const show=n=>{out.textContent=Number(n).toLocaleString('ru-RU')};
+try{const c=localStorage.getItem('abv');if(c)show(c)}catch(e){}
+fetch('https://abacus.jasoncameron.dev/hit/brandmauer.github.io/voxum',{cache:'no-store'})
+.then(r=>r.ok?r.json():Promise.reject()).then(d=>{show(d.value);try{localStorage.setItem('abv',d.value)}catch(e){}}).catch(()=>{});
 })();
 </script>
 
