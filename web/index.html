@@ -368,7 +368,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 <a class="cc" href="https://github.com/brandmauer" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>GitHub</span><b>github.com/brandmauer</b></a>
 <a class="cc" href="https://t.me/brandmaubot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg><span>Telegram-бот поддержки</span><b>t.me/brandmaubot</b></a></div></section>
 
-<footer>Voxum · голосовой пульт для Android · <a href="https://github.com/brandmauer/voxum" target="_blank" rel="noopener">GitHub</a> <span id="views" hidden> · Просмотров: <span id="viewcount"></span></span></footer>
+<footer>Voxum · голосовой пульт для Android · <a href="https://github.com/brandmauer/voxum" target="_blank" rel="noopener">GitHub</a> <span id="views"> · Просмотров: <span id="viewcount">—</span></span></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -475,9 +475,10 @@ if(g.length){const h=g[Math.random()*g.length|0],hs=[...h.querySelectorAll('.hs'
 const CODE='brandmauer';
 const box=document.getElementById('views'),out=document.getElementById('viewcount');
 if(!box||!out)return;
-const path=location.pathname.replace(/index\.html$/,'').replace(/(.)\/$/,'$1')||'/';
+const path=/\.github\.io$/.test(location.hostname)?location.pathname.replace(/index\.html$/,'').replace(/(.)\/$/,'$1')||'/':'/voxum';
 const url='https://'+CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json';
-const load=()=>fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.count!=null){out.textContent=d.count;box.hidden=false}}).catch(()=>{});
+const load=()=>fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d&&d.count!=null){out.textContent=d.count;try{localStorage.setItem('vc',d.count)}catch(e){}}}).catch(()=>{});
+try{const c=localStorage.getItem('vc');if(c)out.textContent=c}catch(e){}
 /* число читаем чуть позже: к этому моменту count.js уже учёл текущий просмотр */
 setTimeout(load,2000);
 })();
